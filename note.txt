@@ -1,0 +1,156 @@
+steps:
+npx create-expo-app@latest HelloWorldApp
+cd HelloWorldApp
+
+- npm run android
+- npm run ios # you need to use macOS to build the iOS project - use the Expo app if you need to do iOS development without a Mac
+- npm run web
+or
+npx expo start
+
+npx expo start --tunnel
+
+
+npm install -g eas-cli
+
+Create and add content:
+eas.json:
+{
+"build": {
+"preview": {
+"android": {
+"buildType": "apk"
+}
+}
+}
+}
+eas build -p android --profile preview
+
+
+mithunkj1996@gmail.com
+mithunkj
+mithUnkj@1234
+npx expo install react-native-webview expo-location
+
+
+
+npx expo install react-native-webview
+npx expo install @expo/vector-icons
+npx expo install expo-location
+
+
+
+import React, { useRef, useEffect } from "react";
+import {
+  Linking,
+  Platform,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { WebView } from "react-native-webview";
+import { Ionicons } from "@expo/vector-icons";
+import * as Location from "expo-location";
+
+export default function HelloWorldApp() {
+  const targetUrl = "http://apisr.shareurinterest.com";
+  const webViewRef = useRef<WebView>(null);
+
+  // Ask location permission
+  useEffect(() => {
+    (async () => {
+      await Location.requestForegroundPermissionsAsync();
+    })();
+  }, []);
+
+  const handleNavigation = (event: any) => {
+    const { url } = event;
+
+    if (url.startsWith("tel:")) {
+      Linking.openURL(url);
+      return false;
+    }
+
+    if (
+      url.includes("maps.google.com") ||
+      url.includes("geo:") ||
+      url.includes("google.com/maps")
+    ) {
+      Linking.openURL(url);
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleRefresh = () => {
+    webViewRef.current?.reload();
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      {/* Navbar */}
+      <View style={styles.navbar}>
+        <Text style={styles.navTitle}>Share Ur Interest</Text>
+
+        <TouchableOpacity style={styles.refreshBtn} onPress={handleRefresh}>
+          <Ionicons name="refresh" size={22} color="white" />
+        </TouchableOpacity>
+      </View>
+
+      {/* WebView */}
+      <View style={{ flex: 1 }}>
+        {Platform.OS === "web" ? (
+          <iframe
+            src={targetUrl}
+            style={{ width: "100%", height: "100%", border: "none" }}
+          />
+        ) : (
+          <WebView
+            ref={webViewRef}
+            source={{ uri: targetUrl }}
+            style={{ flex: 1 }}
+            onShouldStartLoadWithRequest={handleNavigation}
+            javaScriptEnabled
+            domStorageEnabled
+          />
+        )}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+
+  navbar: {
+    height: 60,
+    backgroundColor: "#4f46e5",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  navTitle: {
+    color: "white",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+
+  refreshBtn: {
+    position: "absolute",
+    right: 15,
+  },
+});
+
+
+Run commend is:
+    npx expo start
+When connect qr code scan connect laptop and mobile both same wifi
+
+
+
+
+apk file create commend:
+eas build -p android --profile preview
