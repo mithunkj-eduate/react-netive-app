@@ -30,10 +30,10 @@ eas build -p android --profile preview
 mithunkj1996@gmail.com
 mithunkj
 mithUnkj@1234
+
+
+# geolocation and icon and webview expo pakege install install
 npx expo install react-native-webview expo-location
-
-
-
 npx expo install react-native-webview
 npx expo install @expo/vector-icons
 npx expo install expo-location
@@ -154,3 +154,6 @@ When connect qr code scan connect laptop and mobile both same wifi
 
 apk file create commend:
 eas build -p android --profile preview
+
+
+npx expo prebuild --clean

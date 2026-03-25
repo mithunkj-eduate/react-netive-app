@@ -9,7 +9,8 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mithunkj.ShareUrInterest"
     },
     "android": {
       "adaptiveIcon": {
@@ -37,6 +38,23 @@
           "backgroundColor": "#ffffff",
           "dark": {
             "backgroundColor": "#000000"
+          }
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "networkSecurityConfig": {
+              "cleartextTrafficPermitted": true,
+              "domainConfig": [
+                {
+                  "domain": "apisr.shareurinterest.com",
+                  "cleartextTrafficPermitted": true
+                }
+              ]
+            }
           }
         }
       ]
