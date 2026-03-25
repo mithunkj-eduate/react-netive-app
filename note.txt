@@ -152,8 +152,14 @@ When connect qr code scan connect laptop and mobile both same wifi
 
 
 
-apk file create commend:
+# apk file create commend:
 eas build -p android --profile preview
 
 
 npx expo prebuild --clean
+
+# Remove old one if installed
+npm uninstall @react-native-community/netinfo
+
+# Install the correct Expo-compatible version with types
+npx expo install @react-native-community/netinfo
