@@ -145,7 +145,7 @@ export default function WebViewApp() {
   const webViewRef = useRef<WebView>(null);
 
   const [isConnected, setIsConnected] = useState<boolean>(true);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  // const [isLoading, setIsLoading] = useState<boolean>(true);
 
   // Check internet + request location
   useEffect(() => {
@@ -164,7 +164,7 @@ export default function WebViewApp() {
 
   const handleRefresh = () => {
     if (isConnected) {
-      setIsLoading(true);
+      // setIsLoading(true);
       webViewRef.current?.reload();
     }
   };
@@ -230,17 +230,17 @@ export default function WebViewApp() {
         }}
         onError={handleError}
         onHttpError={handleError}
-        onLoadStart={() => setIsLoading(true)}
-        onLoadEnd={() => setIsLoading(false)}
-        onLoad={() => setIsLoading(false)}
+        // onLoadStart={() => setIsLoading(true)}
+        // onLoadEnd={() => setIsLoading(false)}
+        // onLoad={() => setIsLoading(false)}
       />
 
       {/* Loading Indicator */}
-      {isLoading && (
+      {/* {isLoading && (
         <View style={styles.loadingOverlay}>
           <ActivityIndicator size="large" color="#4f46e5" />
         </View>
-      )}
+      )} */}
     </SafeAreaView>
   );
 }
